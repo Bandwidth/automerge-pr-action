@@ -6,6 +6,10 @@ It grabs required check names from your branch protection rules via query of Git
 
 If there are no required checks - as long as there are no merge conflicts, the PR can be merged successfully.
 
+### Runtime
+
+The action installs Node.js 24 on the runner (via `actions/setup-node`) and runs with it. Its dependencies require Node.js 18.17 or newer, so Node.js 16 is no longer supported. Because this is a composite action, later steps in the same job also see Node.js 24 unless they set up their own version.
+
 ### Inputs
 
 | Name       | Description                                                                       | Required | Default     |
